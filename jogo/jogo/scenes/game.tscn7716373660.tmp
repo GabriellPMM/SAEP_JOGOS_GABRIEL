@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d2t7xtdykh3r3"]
+
+[ext_resource type="Script" uid="uid://cdikon0cfmmvy" path="res://scripts/game.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+
+[node name="Game" type="Node2D" unique_id=1149454056]
+script = ExtResource("1_script")
+
+[node name="Tiros" type="Node2D" parent="." unique_id=1618566606]
+
+[node name="Pragas" type="Node2D" parent="." unique_id=2001095596]
+
+[node name="Extras" type="Node2D" parent="." unique_id=1304798708]
+
+[node name="Player" parent="." unique_id=1868862837 instance=ExtResource("2_player")]
+position = Vector2(270, 790)
