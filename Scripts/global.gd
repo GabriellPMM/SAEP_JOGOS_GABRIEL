@@ -4,6 +4,7 @@ extends Node
 const NOME_ALUNO := "Gabriel Pereira de Melo Mendes"
 const PROTOCOLO := "SAEP-JOG-1MP45T"
 
+# Cores principais
 const COR_FUNDO := Color("0d1030")
 const COR_AMARELO := Color("ffd23f")
 const COR_VERDE := Color("5ee06b")
@@ -11,6 +12,15 @@ const COR_VERMELHO := Color("ff5d5d")
 const COR_CIANO := Color("6fe7ff")
 const COR_BRANCO := Color("f4f4ff")
 const COR_CINZA := Color("9aa0c8")
+
+# Cores dos boosts
+const COR_LARANJA := Color("ff9f43")
+const COR_AZUL := Color("4d96ff")
+const COR_ROXO := Color("b366ff")
+const COR_CINZA_CLARO := Color("c0c8d5")
+
+# >>> NOVO: cor dos corações temporários e da tela de etapa
+const COR_VERDE_PASTEL := Color(0.62, 1.0, 0.78)
 
 var pontuacao := 0
 var venceu := false

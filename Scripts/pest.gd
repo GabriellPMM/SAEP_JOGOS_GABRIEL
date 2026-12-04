@@ -1,5 +1,5 @@
 extends Area2D
-# Uma praga: desce balançando. Semente = derrotada (+10). Base/jogador = tira 1 vida.
+# Uma praga: desce balançando. Precisa de N hits para morrer (vida definida pelo game.gd).
 
 signal derrotada(posicao: Vector2)
 signal chegou_na_base(posicao: Vector2)
@@ -15,9 +15,11 @@ const BALANCO := [30.0, 18.0, 45.0]
 
 var tipo := 0
 var velocidade := 100.0
+var vida := 1  # game.gd sobrescreve para 1/2/3/4
 var x_base := 0.0
 var tempo := 0.0
 var morta := false
+var piscando := false
 
 
 func _ready() -> void:
@@ -47,11 +49,32 @@ func _ao_colidir(area) -> void:
 			return
 		area.usado = true
 		area.queue_free()
-		morta = true
-		derrotada.emit(position)
-		queue_free()
+		vida -= 1
+		if vida <= 0:
+			morta = true
+			derrotada.emit(position)
+			queue_free()
+		else:
+			_flash_hit()
 	elif area.is_in_group("player"):
 		_chegar()
+
+
+func _flash_hit() -> void:
+	if piscando:
+		return
+	piscando = true
+	$Sprite2D.modulate = Color(2.5, 0.6, 0.6)
+	var tw := create_tween()
+	tw.tween_interval(0.08)
+	tw.tween_property($Sprite2D, "modulate", Color.WHITE, 0.12)
+	tw.tween_callback(_reset_flash)
+
+
+func _reset_flash() -> void:
+	piscando = false
+	if is_instance_valid($Sprite2D):
+		$Sprite2D.modulate = Color.WHITE
 
 
 func _chegar() -> void:
