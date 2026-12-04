@@ -1,0 +1,3 @@
+(Opcional) Fonte pixelada: baixe "Press Start 2P" (gratuita, Google Fonts)
+e coloque o arquivo PressStart2P-Regular.ttf nesta pasta (fonts/).
+O jogo usa a fonte automaticamente se ela existir.
